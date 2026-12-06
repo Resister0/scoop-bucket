@@ -3,7 +3,10 @@
 # Prints the new version, or nothing when it's already current.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-tag=$(curl -fsSL "https://api.github.com/repos/Resister0/echoclip/releases?per_page=30" |
+# with the workflow's token: without one, GitHub refuses the API on shared runners now and then (403)
+auth=()
+[ -n "${GH_TOKEN:-}" ] && auth=(-H "Authorization: Bearer $GH_TOKEN")
+tag=$(curl -fsSL "${auth[@]}" "https://api.github.com/repos/Resister0/echoclip/releases?per_page=30" |
   python3 -c "import json,re,sys; print(next((r['tag_name'] for r in json.load(sys.stdin) if re.fullmatch(r'v[0-9]+(\.[0-9]+)+', r['tag_name']) and not r['prerelease'] and not r['draft']), ''))")
 [ -n "$tag" ] || { echo "no fixed release found" >&2; exit 1; }
 v=${tag#v}

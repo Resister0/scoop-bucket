@@ -12,6 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Newest Echo
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           v=$(bash bin/update.sh)
           if [ -n "$v" ]; then

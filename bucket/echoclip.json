@@ -1,13 +1,13 @@
 {
-    "version": "2.0.52",
+    "version": "2.0.53",
     "description": "Light game clip recorder: replay buffer, clip library, editor and share links that play in Discord.",
     "homepage": "https://echoclip.link",
     "license": "GPL-3.0-only",
     "notes": "Echo keeps its settings in %APPDATA%\\EchoClip, so they stay when Scoop updates it.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Resister0/echoclip/releases/download/v2.0.52/Echo-Windows-portable.zip",
-            "hash": "9e75f48e3f41daa21aae32b08ae2b655fd8dcf4f1a748a71203393ae33f28518"
+            "url": "https://github.com/Resister0/echoclip/releases/download/v2.0.53/Echo-Windows-portable.zip",
+            "hash": "bfeb4cd1079c7814617d224cefc2c3f6ee0ee23b293036f8dbf2db7ee5f8076e"
         }
     },
     "extract_dir": "Echo",
